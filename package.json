@@ -1,0 +1,46 @@
+{
+  "name": "@mcptrail/webmcp-attest",
+  "version": "0.1.0",
+  "description": "Client-side drift detection for a WebMCP toolset: hash the tools a page exposes to agents, freeze a baseline, and fire onDrift when they change.",
+  "license": "MIT",
+  "author": "Zied Guetari",
+  "homepage": "https://github.com/ElBartoTn/webmcp-attest#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElBartoTn/webmcp-attest.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ElBartoTn/webmcp-attest/issues"
+  },
+  "keywords": ["webmcp", "model-context", "ai-agent", "security", "drift", "attestation"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "jsdom": "29.0.1",
+    "tsup": "^8.3.0",
+    "typescript": "^5.5.0",
+    "vitest": "4.1.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
